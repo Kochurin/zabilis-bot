@@ -18,7 +18,7 @@
 - Выкладка: `.github/workflows/pages.yml`, push в `main`
 
 ## Запуск и проверка
-Бот @zabilis_spor_bot заведён 22.12, владелец в BotFather: аккаунт Arianna Baker из TG Hub. Токен в `.env`, запуск `start.vbs`, журнал `bot.log`. В `..\work\bots.ps1` и автозапуск не добавлен: после перезагрузки запускать вручную. Группа в живом Telegram не проверена.
+Бот @zabilis_spor_bot заведён 22.12, владелец в BotFather: аккаунт Arianna Baker из TG Hub. Токен в `.env`, запуск `start.vbs`, журнал `bot.log`. Управление: `..\work\bots.ps1 restart zabilis-bot` (входит в `all`, keepalive поднимает сам). Не запускать `python bot.py` руками поверх: будет Conflict. Группа в живом Telegram не проверена.
 `python -m pytest -q tests`, `node tests/dates.test.js`, `python tools/compare.py`, `python tools/build.py`
 
 ## Скиллы проекта
