@@ -18,7 +18,7 @@
 - Выкладка: `.github/workflows/pages.yml`, push в `main`
 
 ## Запуск и проверка
-Состояние на 22.12: бот в BotFather не заведён, в живом Telegram не проверен. Токен в `.env`, потом `start.vbs`; после первого запуска добавить в `..\work\bots.ps1`.
+Бот @zabilis_spor_bot заведён 22.12, владелец в BotFather: аккаунт Arianna Baker из TG Hub. Токен в `.env`, запуск `start.vbs`, журнал `bot.log`. В `..\work\bots.ps1` и автозапуск не добавлен: после перезагрузки запускать вручную. Группа в живом Telegram не проверена.
 `python -m pytest -q tests`, `node tests/dates.test.js`, `python tools/compare.py`, `python tools/build.py`
 
 ## Скиллы проекта
