@@ -1,0 +1,3 @@
+aiogram>=3.31
+pillow>=10
+tzdata

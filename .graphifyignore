@@ -1,0 +1,8 @@
+.env
+*.db*
+*.log*
+dist/
+fonts/
+docs/
+tests/
+zapusk/

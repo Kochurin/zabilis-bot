@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Забились: расписка о споре с другом, без денег</title>
+<meta name="description" content="«До лета ты не бросишь курить». Запишите спор, отправьте другу ссылку, а когда выйдет срок, выдайте правому грамоту. Бесплатно, без регистрации и без денег.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Забились? Расписка о споре с другом">
+<meta property="og:description" content="Запишите спор, позовите друга по ссылке, в срок выдайте грамоту. Без денег.">
+<meta property="og:url" content="https://kochurin.github.io/zabilis-bot/">
+<meta property="og:image" content="https://kochurin.github.io/zabilis-bot/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="ad strip" data-ad>
+  <img src="vpn-logo.png" alt="" width="34" height="34">
+  <p><b>SkyrimVPN</b><span>3 дня бесплатно в Telegram<i> · Реклама</i></span></p>
+  <a data-adlink="site" rel="noopener sponsored" target="_blank">Попробовать</a>
+</aside>
+
+<main>
+<header>
+  <a class="brand" href="./">Забились</a>
+  <p id="lead">Запишите спор с другом. В срок выясним, кто был прав. Без денег.</p>
+</header>
+
+<section id="make">
+  <form id="form" novalidate>
+    <label for="topic">О чём спорим?</label>
+    <textarea id="topic" rows="2" maxlength="200" placeholder="До лета Ваня не бросит курить"></textarea>
+
+    <label for="due">Когда вскрываем?</label>
+    <input id="due" autocomplete="off" maxlength="60" placeholder="к лету, через месяц, до 1 июня">
+    <div class="chips" id="dueChips"></div>
+    <output id="when" for="due topic"></output>
+
+    <label for="name">Как вас зовут?</label>
+    <input id="name" maxlength="40" autocomplete="given-name" placeholder="Аня">
+
+    <label for="stake">Что делает тот, кто неправ?</label>
+    <input id="stake" maxlength="100" placeholder="ничего, спорим на честное слово">
+    <div class="chips" id="stakeChips"></div>
+
+    <label class="check"><input type="checkbox" id="against"> Я за «не будет»</label>
+    <p class="error" id="error" role="alert"></p>
+    <button class="big">Написать расписку</button>
+  </form>
+</section>
+
+<section id="join" hidden>
+  <h1>Вам бросили вызов</h1>
+  <div class="paper" id="joinCard"></div>
+  <form id="joinForm" novalidate>
+    <label for="rival">Ваше имя</label>
+    <input id="rival" maxlength="40" autocomplete="given-name">
+    <p class="error" id="joinError" role="alert"></p>
+    <button class="big">Забились</button>
+  </form>
+  <p><a href="./">Нет, придумаю свой спор</a></p>
+</section>
+
+<section id="result" hidden tabindex="-1">
+  <h1 id="resultTitle"></h1>
+  <p id="resultHint"></p>
+  <div class="paper" id="card"></div>
+  <div class="actions">
+    <button class="big" id="share">Отправить другу</button>
+    <button id="save">Сохранить картинку</button>
+    <button id="copy">Скопировать ссылку</button>
+    <button id="calendar">Напомнить в календаре</button>
+  </div>
+  <p class="status" id="status" role="status"></p>
+  <div id="judge" hidden>
+    <h2>Кто был прав?</h2>
+    <p id="early"></p>
+    <div class="actions"><button id="winYes"></button><button id="winNo"></button><button id="draw">Ничья</button></div>
+  </div>
+  <aside class="ad card" data-ad>
+    <img src="vpn-logo.png" alt="Логотип SkyrimVPN" width="88" height="88">
+    <div><b>SkyrimVPN</b><p>Этот сайт сделали в SkyrimVPN. 3 дня бесплатно в Telegram.</p>
+    <a data-adlink="result" rel="noopener sponsored" target="_blank">Попробовать</a><small>Реклама</small></div>
+  </aside>
+  <p><a href="./">Новый спор</a></p>
+</section>
+
+<section id="mine" hidden>
+  <h2>Ваши расписки на этом устройстве</h2>
+  <ul id="mineList"></ul>
+  <button class="link" id="forget">Забыть список</button>
+</section>
+
+<section id="how">
+  <h2>Как это идёт</h2>
+  <ol class="steps">
+    <li><h3>Забились</h3><p>Вы пишете спор и шлёте другу ссылку. Он ставит имя, и расписка получает печать.</p><div class="paper demo" id="demoReceipt"></div></li>
+    <li><h3>Ждёте</h3><p>Расписка лежит в переписке. Дату можно добавить в календарь.</p></li>
+    <li><h3>Вскрываете</h3><p>Открываете ссылку в срок, отмечаете, кто оказался прав, и отправляете грамоту в чат.</p><div class="paper demo" id="demoDiploma"></div></li>
+  </ol>
+</section>
+
+<section id="bot" hidden>
+  <h2>А бот вернётся сам</h2>
+  <p>Добавьте его в группу. В срок он сам придёт в чат, спросит стороны, при споре соберёт голоса и выдаст грамоту. Переписку не читает.</p>
+  <a class="big button" id="botLink" target="_blank" rel="noopener">Открыть бота в Telegram</a>
+</section>
+</main>
+
+<footer>
+  <p>Спорим только на дела: деньги, криптовалюта и подарки не принимаются.</p>
+  <p>Всё написанное остаётся в вашем браузере и в самой ссылке. У сайта нет сервера, куда это можно отправить.</p>
+  <aside class="ad card" data-ad>
+    <img src="vpn-logo.png" alt="Логотип SkyrimVPN" width="88" height="88">
+    <div><b>SkyrimVPN</b><p>3 дня бесплатно в Telegram.</p>
+    <a data-adlink="footer" rel="noopener sponsored" target="_blank">Попробовать</a><small>Реклама</small></div>
+  </aside>
+  <p><a href="https://github.com/Kochurin/zabilis-bot" rel="noopener">Код на GitHub</a></p>
+</footer>
+
+<script src="config.js"></script>
+<script src="dates.js"></script>
+<script src="cards.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
